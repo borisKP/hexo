@@ -41,7 +41,9 @@ hexo.extend.helper.register('next_vendors', function(name, {
   async = false,
   defer = !async
 } = {}) {
-  const { url, integrity } = this.theme.vendors[name];
+  const vendor = this.theme.vendors && this.theme.vendors[name];
+  if (!vendor || !vendor.url) return '';
+  const { url, integrity } = vendor;
   const type = url.endsWith('css') ? 'css' : 'js';
   if (type === 'css') {
     if (integrity) return `<link rel="stylesheet" href="${url}" integrity="${integrity}" crossorigin="anonymous">`;

@@ -915,3 +915,9 @@ vendors:
 css: css
 js: js
 images: images
+
+# Valine comment system (disabled; added to satisfy NexT valine filter)
+valine:
+  enable: false
+  appid:
+  appkey:
