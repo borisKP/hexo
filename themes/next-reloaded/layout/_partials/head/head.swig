@@ -43,19 +43,19 @@
 
 {{ next_font() }}
 
-{%- set font_awesome_uri = theme.vendors.fontawesome or next_vendors('font-awesome/css/all.min.css') %}
+{%- set font_awesome_uri = (theme.vendors.fontawesome and theme.vendors.fontawesome.url) or next_vendors('font-awesome/css/all.min.css') %}
 <link rel="stylesheet" href="{{ font_awesome_uri }}">
 
 {%- if theme.fancybox %}
-  {%- set fancybox_css_uri = theme.vendors.fancybox_css or next_vendors('//cdn.jsdelivr.net/gh/fancyapps/fancybox@3/dist/jquery.fancybox.min.css') %}
+  {%- set fancybox_css_uri = (theme.vendors.fancybox_css and theme.vendors.fancybox_css.url) or next_vendors('//cdn.jsdelivr.net/gh/fancyapps/fancybox@3/dist/jquery.fancybox.min.css') %}
   <link rel="stylesheet" href="{{ fancybox_css_uri }}">
 {%- endif %}
 
 {%- if theme.pace.enable %}
-  {%- set pace_css_uri = theme.vendors.pace_css or next_vendors('pace/pace-theme-' + theme.pace.theme + '.min.css') %}
-  {%- set pace_js_uri = theme.vendors.pace or next_vendors('pace/pace.min.js') %}
+  {%- set pace_css_uri = (theme.vendors.pace_css and theme.vendors.pace_css.url) or next_vendors('pace/pace-theme-' + theme.pace.theme + '.min.css') %}
+  {%- set pace_js_uri = (theme.vendors.pace and theme.vendors.pace.url) or next_vendors('pace/pace.min.js') %}
   <link rel="stylesheet" href="{{ pace_css_uri }}">
   <script src="{{ pace_js_uri }}"></script>
 {%- endif %}
 
-{{ next_config() }}
+{{ next_data('config', next_config()) }}
