@@ -91,3 +91,8 @@ menu:
   tags: /tags
   categories: /categories
   about: /about
+
+# Sitemap for search engines
+sitemap:
+  path: sitemap.xml
+  rel: false
